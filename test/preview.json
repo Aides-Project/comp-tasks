@@ -1,0 +1,28 @@
+{
+  "rows": {
+    "items": [
+      {
+        "id": "study",
+        "title": "Study optics",
+        "due": "2028-02-29",
+        "status": "open",
+        "priority": "high",
+        "version": 1
+      }
+    ],
+    "revision": 1
+  },
+  "due": {
+    "items": [
+      {
+        "id": "study",
+        "title": "Study optics",
+        "due": "2028-02-29",
+        "status": "open",
+        "priority": "high",
+        "version": 1
+      }
+    ],
+    "revision": 1
+  }
+}

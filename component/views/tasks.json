@@ -1,0 +1,213 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.tasks.name",
+  "state": {
+    "new-status": "open",
+    "new-priority": "normal",
+    "edit-status": "open",
+    "edit-priority": "normal"
+  },
+  "dataSources": [
+    {
+      "id": "rows",
+      "operation": "list",
+      "input": {
+        "limit": 500,
+        "sort": "due"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "add",
+      "operation": "save",
+      "name": "@l10n:action.save",
+      "input": {
+        "revision": "$data.rows.revision",
+        "records": [
+          {
+            "id": "$new.id",
+            "title": "$state.new-title",
+            "status": "$state.new-status",
+            "priority": "$state.new-priority",
+            "due": "$state.new-due"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edit",
+      "operation": "save",
+      "name": "@l10n:action.save",
+      "input": {
+        "revision": "$data.rows.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "title": "$state.edit-title",
+            "status": "$state.edit-status",
+            "priority": "$state.edit-priority",
+            "due": "$state.edit-due"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delete",
+      "operation": "delete",
+      "name": "@l10n:action.delete",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "revision": "$data.rows.revision"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "sheet",
+      "title": "@l10n:action.create",
+      "children": [
+        {
+          "type": "input",
+          "title": "@l10n:field.title",
+          "id": "new-title",
+          "required": true
+        },
+        {
+          "type": "segmented",
+          "title": "@l10n:field.status",
+          "id": "new-status",
+          "required": true,
+          "options": [
+            "open",
+            "done"
+          ],
+          "optionLabels": [
+            "@l10n:option.open",
+            "@l10n:option.done"
+          ]
+        },
+        {
+          "type": "segmented",
+          "title": "@l10n:field.priority",
+          "id": "new-priority",
+          "required": true,
+          "options": [
+            "low",
+            "normal",
+            "high"
+          ],
+          "optionLabels": [
+            "@l10n:option.low",
+            "@l10n:option.normal",
+            "@l10n:option.high"
+          ]
+        },
+        {
+          "type": "date",
+          "title": "@l10n:field.due",
+          "id": "new-due",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.save",
+          "action": "add"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "source": "rows",
+      "fields": [
+        "title",
+        "status",
+        "priority",
+        "due"
+      ],
+      "reference": [
+        "title",
+        "status",
+        "priority",
+        "due"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "priority": {
+          "label": "@l10n:field.priority"
+        },
+        "due": {
+          "label": "@l10n:field.due",
+          "format": "date"
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "title": "@l10n:field.title",
+          "id": "edit-title",
+          "required": true,
+          "initialField": "title"
+        },
+        {
+          "type": "segmented",
+          "title": "@l10n:field.status",
+          "id": "edit-status",
+          "required": true,
+          "initialField": "status",
+          "options": [
+            "open",
+            "done"
+          ],
+          "optionLabels": [
+            "@l10n:option.open",
+            "@l10n:option.done"
+          ]
+        },
+        {
+          "type": "segmented",
+          "title": "@l10n:field.priority",
+          "id": "edit-priority",
+          "required": true,
+          "initialField": "priority",
+          "options": [
+            "low",
+            "normal",
+            "high"
+          ],
+          "optionLabels": [
+            "@l10n:option.low",
+            "@l10n:option.normal",
+            "@l10n:option.high"
+          ]
+        },
+        {
+          "type": "date",
+          "title": "@l10n:field.due",
+          "id": "edit-due",
+          "required": true,
+          "initialField": "due"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.save",
+          "action": "edit"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.delete",
+          "action": "delete"
+        }
+      ]
+    }
+  ],
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error"
+}

@@ -1,0 +1,37 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.due.name",
+  "target": "tasks",
+  "refresh": 300,
+  "dataSources": [
+    {
+      "id": "due",
+      "operation": "due"
+    }
+  ],
+  "layout": [
+    {
+      "type": "list",
+      "source": "due",
+      "fields": [
+        "title",
+        "priority",
+        "due"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "priority": {
+          "label": "@l10n:field.priority"
+        },
+        "due": {
+          "label": "@l10n:field.due",
+          "format": "date"
+        }
+      }
+    }
+  ],
+  "emptyState": "@l10n:due.empty",
+  "errorState": "@l10n:due.error"
+}

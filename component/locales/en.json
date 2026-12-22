@@ -1,0 +1,23 @@
+{
+  "component.name": "Tasks",
+  "connector.tasks.name": "Tasks",
+  "view.tasks.name": "Tasks",
+  "component.description": "Track tasks by priority and due date.",
+  "action.create": "New task",
+  "field.title": "Title",
+  "field.status": "Status",
+  "option.open": "Open",
+  "option.done": "Done",
+  "field.priority": "Priority",
+  "option.low": "Low",
+  "option.normal": "Normal",
+  "option.high": "High",
+  "field.due": "Due",
+  "action.save": "Save",
+  "action.delete": "Delete",
+  "widget.due.name": "Due today or overdue",
+  "due.empty": "Nothing due today",
+  "due.error": "Could not load the queue.",
+  "empty": "No records yet",
+  "error": "Could not load records."
+}
