@@ -77,13 +77,13 @@ node .aides-tools/cli/index.mts preview component widgets/due.json normal test/p
 ~~~
 
 Use a disposable debug AidesServer and follow the
-[isolated installation guide](https://github.com/Aides-Project/components/blob/e1337eb75ffa3eab055106543100abb69d5bdae2/docs/development.md#reproduce-an-isolated-installation)
+[isolated installation guide](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation)
 to test the archive. Official GitHub releases provide change notes only.
 
 Tasks uses schema 1 and presentation 4. Dataset version 1 creates a new
 collection with no migration. Read the current dataset revision before
 writing and include the observed record version when editing or deleting.
-See the [public specification](https://github.com/Aides-Project/components/tree/e1337eb75ffa3eab055106543100abb69d5bdae2/specifications/v1).
+See the [public specification](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/specifications/v1).
 
 ## Contributing
 
