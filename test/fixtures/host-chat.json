@@ -1,0 +1,7 @@
+{
+  "connector": "tasks",
+  "kind": "view",
+  "page": "tasks",
+  "operation": "list",
+  "input": {"limit": 500, "sort": "due"}
+}

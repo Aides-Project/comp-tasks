@@ -209,5 +209,20 @@
     }
   ],
   "emptyState": "@l10n:empty",
-  "errorState": "@l10n:error"
+  "errorState": "@l10n:error",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "tasks",
+      "operation": "list",
+      "layout": "list",
+      "fields": [
+        "items.title",
+        "items.due",
+        "items.priority",
+        "items.status"
+      ],
+      "action": "edit"
+    }
+  ]
 }

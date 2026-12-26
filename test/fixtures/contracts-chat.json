@@ -1,0 +1,62 @@
+[
+  {
+    "connector": "tasks", "operation": "list", "caller": "agent",
+    "input": {"filter": {"status": "open"}, "sort": "due"},
+    "output": {
+      "revision": 8,
+      "items": [
+        {"id": "a", "version": 3, "title": "Study optics", "due": "2028-02-29", "priority": "high", "status": "open"},
+        {"id": "b", "version": 1, "title": "Study optics", "due": "2028-03-01", "priority": "low", "status": "open"}
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tasks", "operation": "list", "caller": "agent",
+    "input": {"filter": {"status": "done"}},
+    "output": {"revision": 8, "items": []},
+    "expect": "accept"
+  },
+  {
+    "connector": "tasks", "operation": "save", "caller": "view",
+    "input": {
+      "revision": 8,
+      "records": [{"id": "b", "version": 1, "title": "Study optics", "due": "2028-03-01", "priority": "low", "status": "done"}]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tasks", "operation": "save", "caller": "widget",
+    "input": {
+      "revision": 8,
+      "records": [{"id": "b", "version": 1, "title": "Study optics", "due": "2028-03-01", "priority": "low", "status": "done"}]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tasks", "operation": "save", "caller": "view",
+    "input": {
+      "records": [{"id": "b", "version": 1, "title": "Study optics", "due": "2028-03-01", "priority": "low", "status": "done"}]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tasks", "operation": "save", "caller": "view",
+    "input": {
+      "revision": 8,
+      "records": [
+        {"id": "a", "version": 3, "title": "Study optics", "due": "2028-02-29", "priority": "high", "status": "done"},
+        {"id": "b", "version": 1, "title": "Study optics", "due": "2028-03-01", "priority": "low", "status": "done"}
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tasks", "operation": "save", "caller": "view",
+    "input": {
+      "revision": 8,
+      "records": [{"id": "b", "version": 1, "title": "Study optics", "due": "2028-03-01", "priority": "low", "status": "done", "unexpected": true}]
+    },
+    "expect": "deny"
+  }
+]

@@ -18,6 +18,6 @@
   "widget.due.name": "Due today or overdue",
   "due.empty": "Nothing due today",
   "due.error": "Could not load the queue.",
-  "empty": "No records yet",
-  "error": "Could not load records."
+  "empty": "No matching tasks",
+  "error": "Could not load tasks."
 }
