@@ -60,10 +60,7 @@ Removing the component leaves its dataset in the workspace.
 
 ## Development
 
-Use Node.js 24.12 or later. This development version requires tools with
-`chatSummary:1` support. Until the workflow pins include that capability,
-use a reviewed local checkout of the updated tools in `.aides-tools`.
-Skip the clone and checkout commands when using that local copy.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support.
 
 Both reusable workflows must pin the same
 reviewed tools commit. From the repository root, check out that revision
@@ -92,7 +89,7 @@ node .aides-tools/cli/index.mts preview component widgets/due.json normal test/p
 ~~~
 
 Use a disposable debug AidesServer and follow the
-[isolated installation guide](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation)
+[isolated installation guide](https://github.com/Aides-Project/components/blob/fb38dca1f923a86fb6eb452a2a873de701b58a26/docs/development.md#reproduce-an-isolated-installation)
 to test the archive. With `AIDES_DEBUG_SERVER` set to that executable,
 run each read against a fresh synthetic dataset. The first checks the
 View that declares the chat checklist. The second checks the widget.
@@ -115,7 +112,7 @@ Official GitHub releases provide change notes only.
 Tasks uses schema 1 and presentation 4. Dataset version 1 creates a new
 collection with no migration. Read the current dataset revision before
 writing and include the observed record version when editing or deleting.
-See the [public specification](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/specifications/v1).
+See the [public specification](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/v1).
 
 ## Contributing
 
